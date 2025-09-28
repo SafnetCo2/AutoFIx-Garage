@@ -1,0 +1,407 @@
+/* ===================== Reset & Base ===================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Full viewport height for sticky footer */
+    line-height: 1.6;
+    color: #333;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ===================== Navbar ===================== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background: #1c1c1c;
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.navbar .nav-links {
+    display: flex;
+    list-style: none;
+}
+
+.navbar .nav-links li {
+    margin-left: 2rem;
+}
+
+.navbar .nav-links a {
+    color: #fff;
+    transition: color 0.3s;
+    font-weight: 500;
+}
+
+.navbar .nav-links a:hover {
+    color: #f0a500;
+}
+
+.hamburger {
+    display: none;
+    font-size: 2rem;
+    cursor: pointer;
+}
+
+/* ===================== Hero Section ===================== */
+.hero {
+    background: url('../images/hero.jpg') center/cover no-repeat;
+    height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    position: relative;
+    padding: 0 1rem;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgba(0,0,0,0.5);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+}
+
+.hero-content .btn {
+    padding: 0.8rem 2rem;
+    background: #f0a500;
+    color: #fff;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.hero-content .btn:hover {
+    background: #cf8500;
+}
+
+/* ===================== Sections (Services, About, Contact) ===================== */
+section {
+    padding: 4rem 2rem;
+}
+
+section h1, section h2 {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+/* --------------------- Services Cards --------------------- */
+.service-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.card {
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.card h3 {
+    padding: 1rem;
+    color: #1c1c1c;
+    text-align: center;
+}
+
+.card p {
+    padding: 0 1rem 1rem;
+    color: #555;
+    text-align: center;
+}
+
+/* --------------------- About Section --------------------- */
+.about p {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+    font-size: 1.1rem;
+    color: #555;
+}
+
+/* --------------------- Contact Form --------------------- */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    max-width: 500px;
+    margin: 0 auto 2rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 0.8rem;
+    margin-bottom: 1rem;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    width: 100%;
+}
+
+.contact-form button {
+    padding: 0.8rem;
+    background: #f0a500;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.contact-form button:hover {
+    background: #cf8500;
+}
+
+/* ===================== WhatsApp Floating Button ===================== */
+.whatsapp-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #25D366;
+    color: #fff;
+    padding: 1rem 1.2rem;
+    border-radius: 50px;
+    font-weight: bold;
+    text-decoration: none;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    transition: transform 0.3s;
+    z-index: 1000;
+}
+
+.whatsapp-btn:hover {
+    transform: scale(1.1);
+}
+
+/* ===================== Footer ===================== */
+footer {
+    background: #1c1c1c;
+    color: #fff;
+    text-align: center;
+    padding: 1.5rem;
+    margin-top: auto; /* sticky bottom */
+}
+
+/* ===================== Responsive ===================== */
+@media (max-width: 1024px) {
+    .hero-content h1 { font-size: 2.5rem; }
+    .hero-content p { font-size: 1.1rem; }
+}
+
+@media (max-width: 768px) {
+    .navbar .nav-links {
+        position: absolute;
+        top: 70px;
+        left: -100%;
+        flex-direction: column;
+        background: #1c1c1c;
+        width: 100%;
+        transition: left 0.3s;
+    }
+
+    .navbar .nav-links.active {
+        left: 0;
+    }
+
+    .hamburger {
+        display: block;
+    }
+
+    .hero-content h1 { font-size: 2rem; }
+    .hero-content p { font-size: 1rem; }
+
+    section { padding: 3rem 1rem; }
+}
+
+@media (max-width: 480px) {
+    .hero-content h1 { font-size: 1.7rem; }
+    .hero-content p { font-size: 0.9rem; }
+    .card img { height: 150px; }
+    .service-cards { gap: 1rem; }
+}
+
+/* ===================== Contact Form ===================== */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    max-width: 500px;       /* Max width on large screens */
+    width: 90%;             /* Responsive width on smaller screens */
+    margin: 0 auto 2rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 0.8rem;
+    margin-bottom: 1rem;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    width: 100%;
+    transition: border-color 0.3s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #f0a500;
+    outline: none;
+}
+
+.contact-form button {
+    padding: 0.8rem;
+    background: #f0a500;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.contact-form button:hover {
+    background: #cf8500;
+    transform: scale(1.02);
+}
+
+/* ===================== Responsive ===================== */
+@media (max-width: 768px) {
+    .contact-form {
+        max-width: 400px;   /* smaller max width for tablets */
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .contact-form {
+        max-width: 95%;     /* almost full width on small phones */
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+        font-size: 0.9rem;
+        padding: 0.7rem;
+    }
+
+    .contact-form button {
+        padding: 0.7rem;
+        font-size: 0.95rem;
+    }
+}
+/* ---------------- Popup Form ---------------- */
+.popup-form {
+  display: none; /* hidden by default */
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-color: rgba(0,0,0,0.7);
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+}
+
+.popup-content {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 10px;
+  max-width: 500px;
+  width: 90%;
+  position: relative;
+}
+
+.close-btn {
+  position: absolute;
+  top: 10px; right: 15px;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.popup-content h2 {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+/* Reuse contact form styles inside popup */
+.popup-content .contact-form input,
+.popup-content .contact-form textarea {
+  padding: 0.8rem;
+  margin-bottom: 1rem;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  width: 100%;
+}
+
+.popup-content .contact-form button {
+  padding: 0.8rem;
+  background: #f0a500;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.popup-content .contact-form button:hover {
+  background: #cf8500;
+  transform: scale(1.02);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .popup-content { padding: 1rem; }
+  .popup-content .contact-form input,
+  .popup-content .contact-form textarea { font-size: 0.9rem; padding: 0.7rem; }
+  .popup-content .contact-form button { padding: 0.7rem; font-size: 0.95rem; }
+}
+

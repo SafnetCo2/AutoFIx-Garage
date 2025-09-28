@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact - Mot Auto Repairs</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <header>
+    <nav class="navbar">
+      <div class="logo">Mot Auto Repairs</div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="hamburger">&#9776;</div>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <section class="contact">
+      <h1>Contact Us</h1>
+      <p style="text-align:center; max-width:800px; margin:0 auto 2rem;">
+        Have a question or want to book an appointment? Click the button below to open the booking form.
+      </p>
+
+      <!-- Book Appointment Button -->
+      <div style="text-align:center; margin-top:1.5rem;">
+        <button class="btn" id="openFormBtn">Book Appointment</button>
+      </div>
+
+      <!-- Popup Form -->
+      <div id="appointmentForm" class="popup-form">
+        <div class="popup-content">
+          <span class="close-btn" id="closeFormBtn">&times;</span>
+          <h2>Book Appointment</h2>
+          <form action="#" method="POST" class="contact-form">
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="email" name="email" placeholder="Your Email" required>
+            <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+            <button type="submit">Submit</button>
+          </form>
+          <p style="text-align:center; margin-top:1rem;">
+            Or <a href="https://wa.me/1234567890?text=Hello!%20I%20want%20to%20book%20an%20appointment" target="_blank">book via WhatsApp</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Mot Auto Repairs. All rights reserved.</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
